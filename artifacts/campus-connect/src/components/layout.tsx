@@ -1,5 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
+import { useTheme } from "@/hooks/use-theme";
 import { useGetUser } from "@workspace/api-client-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -10,15 +11,17 @@ import {
   Hash,
   MessageSquare,
   Users,
-  Settings,
   LogOut,
   Menu,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const { userId, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const { data: user } = useGetUser(userId as number, {
     query: { enabled: !!userId },
   });
@@ -83,7 +86,18 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               </div>
               <NavLinks />
             </div>
-            <div className="mt-auto p-6 border-t">
+            <div className="mt-auto p-6 border-t space-y-1">
+              <Button
+                variant="ghost"
+                className="w-full justify-start text-muted-foreground font-normal"
+                onClick={toggleTheme}
+              >
+                {theme === "dark" ? (
+                  <><Sun className="mr-2 h-4 w-4" /> Light mode</>
+                ) : (
+                  <><Moon className="mr-2 h-4 w-4" /> Dark mode</>
+                )}
+              </Button>
               <Link href="/profile">
                 <Button variant="ghost" className="w-full justify-start h-auto py-3">
                   <Avatar className="h-8 w-8 mr-3">
@@ -115,7 +129,18 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
           <NavLinks />
         </div>
-        <div className="mt-auto p-4 border-t">
+        <div className="mt-auto p-4 border-t space-y-1">
+          <Button
+            variant="ghost"
+            className="w-full justify-start text-muted-foreground font-normal"
+            onClick={toggleTheme}
+          >
+            {theme === "dark" ? (
+              <><Sun className="mr-2 h-4 w-4" /> Light mode</>
+            ) : (
+              <><Moon className="mr-2 h-4 w-4" /> Dark mode</>
+            )}
+          </Button>
           <Link href="/profile">
             <Button variant="ghost" className="w-full justify-start h-auto py-2">
               <Avatar className="h-8 w-8 mr-3">
