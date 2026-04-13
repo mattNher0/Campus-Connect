@@ -57,9 +57,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="md:hidden flex items-center justify-between p-4 border-b bg-card">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 bg-primary text-primary-foreground rounded-lg flex items-center justify-center font-serif italic text-lg shadow-sm">
-            C
+            S
           </div>
-          <span className="font-serif font-medium text-lg">CampusConnect</span>
+          <div className="flex flex-col leading-tight">
+            <span className="font-serif font-medium text-base">SDU Connect</span>
+            <span className="text-[10px] text-muted-foreground">Southern Delta University</span>
+          </div>
         </div>
         <Sheet>
           <SheetTrigger asChild>
@@ -71,9 +74,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <div className="p-6">
               <div className="flex items-center gap-3 mb-8">
                 <div className="w-8 h-8 bg-primary text-primary-foreground rounded-lg flex items-center justify-center font-serif italic text-lg shadow-sm">
-                  C
+                  S
                 </div>
-                <span className="font-serif font-medium text-xl">CampusConnect</span>
+                <div className="flex flex-col leading-tight">
+                  <span className="font-serif font-medium text-lg">SDU Connect</span>
+                  <span className="text-[10px] text-muted-foreground">Southern Delta University</span>
+                </div>
               </div>
               <NavLinks />
             </div>
@@ -100,9 +106,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <div className="p-6">
           <div className="flex items-center gap-3 mb-8">
             <div className="w-8 h-8 bg-primary text-primary-foreground rounded-lg flex items-center justify-center font-serif italic text-lg shadow-sm">
-              C
+              S
             </div>
-            <span className="font-serif font-medium text-xl tracking-tight">CampusConnect</span>
+            <div className="flex flex-col leading-tight">
+              <span className="font-serif font-medium text-lg tracking-tight">SDU Connect</span>
+              <span className="text-[10px] text-muted-foreground">Southern Delta University</span>
+            </div>
           </div>
           <NavLinks />
         </div>

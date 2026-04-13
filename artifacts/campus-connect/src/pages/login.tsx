@@ -43,10 +43,10 @@ export default function Login() {
       <div className="w-full max-w-sm space-y-6 animate-in fade-in slide-in-from-bottom-6 duration-500">
         <div className="text-center space-y-2">
           <div className="mx-auto w-12 h-12 bg-primary text-primary-foreground rounded-xl flex items-center justify-center mb-4 shadow-lg shadow-primary/20">
-            <span className="font-serif text-2xl font-bold">C</span>
+            <span className="font-serif text-2xl font-bold">S</span>
           </div>
-          <h1 className="text-3xl font-serif tracking-tight">CampusConnect</h1>
-          <p className="text-muted-foreground text-sm">Sign in to your campus account</p>
+          <h1 className="text-3xl font-serif tracking-tight">SDU Connect</h1>
+          <p className="text-muted-foreground text-sm">Southern Delta University — Student & Staff Portal</p>
         </div>
 
         <Card className="shadow-xl border-border/50">
@@ -67,7 +67,7 @@ export default function Login() {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="you@university.edu"
+                  placeholder="you@sdu.edu.ng"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required

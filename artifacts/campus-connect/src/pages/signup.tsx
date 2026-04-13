@@ -11,14 +11,32 @@ const DEPARTMENTS = [
   "Computer Science",
   "Mathematics",
   "Biology",
+  "Biochemistry",
+  "Microbiology",
   "Physics",
   "Chemistry",
-  "Engineering",
+  "Geology",
+  "Petroleum Engineering",
+  "Civil Engineering",
+  "Electrical & Electronic Engineering",
+  "Mechanical Engineering",
+  "Chemical Engineering",
   "Economics",
+  "Accounting",
+  "Business Administration",
+  "Banking & Finance",
+  "Marketing",
   "Law",
-  "Medicine",
-  "Arts & Humanities",
-  "Social Sciences",
+  "Medicine & Surgery",
+  "Nursing Science",
+  "Pharmacy",
+  "Public Health",
+  "English & Literary Studies",
+  "Mass Communication",
+  "History & International Studies",
+  "Political Science",
+  "Sociology & Anthropology",
+  "Agricultural Science",
   "Education",
 ];
 
@@ -84,10 +102,10 @@ export default function Signup() {
       <div className="w-full max-w-sm space-y-6 animate-in fade-in slide-in-from-bottom-6 duration-500">
         <div className="text-center space-y-2">
           <div className="mx-auto w-12 h-12 bg-primary text-primary-foreground rounded-xl flex items-center justify-center mb-4 shadow-lg shadow-primary/20">
-            <span className="font-serif text-2xl font-bold">C</span>
+            <span className="font-serif text-2xl font-bold">S</span>
           </div>
-          <h1 className="text-3xl font-serif tracking-tight">CampusConnect</h1>
-          <p className="text-muted-foreground text-sm">Create your campus account</p>
+          <h1 className="text-3xl font-serif tracking-tight">SDU Connect</h1>
+          <p className="text-muted-foreground text-sm">Southern Delta University — Create your account</p>
         </div>
 
         <Card className="shadow-xl border-border/50">
@@ -109,7 +127,7 @@ export default function Signup() {
                 <Input
                   id="name"
                   type="text"
-                  placeholder="Dr. Chisom Okafor"
+                  placeholder="e.g. Tunde Balogun"
                   value={form.name}
                   onChange={(e) => handleChange("name", e.target.value)}
                   required
@@ -122,7 +140,7 @@ export default function Signup() {
                 <Input
                   id="email"
                   type="email"
-                  placeholder="you@university.edu"
+                  placeholder="you@sdu.edu.ng"
                   value={form.email}
                   onChange={(e) => handleChange("email", e.target.value)}
                   required
