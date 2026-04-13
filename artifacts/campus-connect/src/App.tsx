@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppLayout } from "@/components/layout";
 import { useAuth } from "@/hooks/use-auth";
 import Login from "@/pages/login";
+import Signup from "@/pages/signup";
 import Dashboard from "@/pages/dashboard";
 import Channels from "@/pages/channels";
 import ChannelDetail from "@/pages/channel-detail";
@@ -34,6 +35,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/login" component={Login} />
+      <Route path="/signup" component={Signup} />
       <Route path="/">{(params) => <ProtectedRoute component={Dashboard} params={params} />}</Route>
       <Route path="/channels">{(params) => <ProtectedRoute component={Channels} params={params} />}</Route>
       <Route path="/channels/:id">{(params) => <ProtectedRoute component={ChannelDetail} params={params} />}</Route>

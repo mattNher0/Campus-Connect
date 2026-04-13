@@ -8,6 +8,33 @@
 import * as zod from "zod";
 
 /**
+ * @summary Register a new account
+ */
+export const SignupBody = zod.object({
+  name: zod.string(),
+  email: zod.string(),
+  password: zod.string(),
+  role: zod.enum(["student", "teacher"]),
+  department: zod.string(),
+});
+
+/**
+ * @summary Log in to an existing account
+ */
+export const LoginBody = zod.object({
+  email: zod.string(),
+  password: zod.string(),
+});
+
+export const LoginResponse = zod.object({
+  userId: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  role: zod.enum(["student", "teacher"]),
+  department: zod.string(),
+});
+
+/**
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
@@ -20,6 +47,7 @@ export const HealthCheckResponse = zod.object({
 export const ListUsersResponseItem = zod.object({
   id: zod.number(),
   name: zod.string(),
+  email: zod.string(),
   role: zod.enum(["student", "teacher"]),
   department: zod.string(),
   avatarUrl: zod.string().nullish(),
@@ -44,6 +72,7 @@ export const GetUserParams = zod.object({
 export const GetUserResponse = zod.object({
   id: zod.number(),
   name: zod.string(),
+  email: zod.string(),
   role: zod.enum(["student", "teacher"]),
   department: zod.string(),
   avatarUrl: zod.string().nullish(),

@@ -5,6 +5,8 @@ import { z } from "zod/v4";
 export const usersTable = pgTable("users", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
+  email: text("email").notNull().default(""),
+  password: text("password").notNull().default(""),
   role: text("role", { enum: ["student", "teacher"] }).notNull().default("student"),
   department: text("department").notNull(),
   avatarUrl: text("avatar_url"),

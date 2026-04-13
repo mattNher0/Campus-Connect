@@ -9,6 +9,47 @@ export interface HealthStatus {
   status: string;
 }
 
+export type SignupBodyRole =
+  (typeof SignupBodyRole)[keyof typeof SignupBodyRole];
+
+export const SignupBodyRole = {
+  student: "student",
+  teacher: "teacher",
+} as const;
+
+export interface SignupBody {
+  name: string;
+  email: string;
+  password: string;
+  role: SignupBodyRole;
+  department: string;
+}
+
+export interface LoginBody {
+  email: string;
+  password: string;
+}
+
+export type AuthResultRole =
+  (typeof AuthResultRole)[keyof typeof AuthResultRole];
+
+export const AuthResultRole = {
+  student: "student",
+  teacher: "teacher",
+} as const;
+
+export interface AuthResult {
+  userId: number;
+  name: string;
+  email: string;
+  role: AuthResultRole;
+  department: string;
+}
+
+export interface AuthError {
+  error: string;
+}
+
 export type UserRole = (typeof UserRole)[keyof typeof UserRole];
 
 export const UserRole = {
@@ -19,6 +60,7 @@ export const UserRole = {
 export interface User {
   id: number;
   name: string;
+  email: string;
   role: UserRole;
   department: string;
   avatarUrl?: string | null;

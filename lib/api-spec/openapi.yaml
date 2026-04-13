@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
   - name: users
     description: User management
   - name: channels
@@ -24,6 +26,56 @@ tags:
     description: Dashboard statistics
 
 paths:
+  /auth/signup:
+    post:
+      operationId: signup
+      tags: [auth]
+      summary: Register a new account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignupBody"
+      responses:
+        "201":
+          description: Account created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResult"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthError"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Log in to an existing account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginBody"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResult"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthError"
+
   /healthz:
     get:
       operationId: healthCheck
@@ -384,12 +436,75 @@ components:
       required:
         - status
 
+    SignupBody:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+          enum: [student, teacher]
+        department:
+          type: string
+      required:
+        - name
+        - email
+        - password
+        - role
+        - department
+
+    LoginBody:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required:
+        - email
+        - password
+
+    AuthResult:
+      type: object
+      properties:
+        userId:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [student, teacher]
+        department:
+          type: string
+      required:
+        - userId
+        - name
+        - email
+        - role
+        - department
+
+    AuthError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
     User:
       type: object
       properties:
         id:
           type: integer
         name:
+          type: string
+        email:
           type: string
         role:
           type: string
@@ -404,6 +519,7 @@ components:
       required:
         - id
         - name
+        - email
         - role
         - department
         - createdAt

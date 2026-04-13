@@ -10,6 +10,7 @@ import type { UserRole } from "./userRole";
 export interface User {
   id: number;
   name: string;
+  email: string;
   role: UserRole;
   department: string;
   avatarUrl?: string | null;

@@ -8,6 +8,9 @@
 
 export * from "./activityItem";
 export * from "./activityItemType";
+export * from "./authError";
+export * from "./authResult";
+export * from "./authResultRole";
 export * from "./channel";
 export * from "./conversation";
 export * from "./createChannelBody";
@@ -26,10 +29,13 @@ export * from "./listChannelPostsParams";
 export * from "./listChannelPostsType";
 export * from "./listConversationsParams";
 export * from "./listMessagesParams";
+export * from "./loginBody";
 export * from "./post";
 export * from "./postType";
 export * from "./postWithReplies";
 export * from "./postWithRepliesType";
 export * from "./sendMessageBody";
+export * from "./signupBody";
+export * from "./signupBodyRole";
 export * from "./user";
 export * from "./userRole";
