@@ -3,20 +3,32 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: CampusConnect API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: users
+    description: User management
+  - name: channels
+    description: Course/department channels
+  - name: posts
+    description: Posts within channels (announcements, discussions, Q&A)
+  - name: messages
+    description: Direct messages
+  - name: reactions
+    description: Post reactions
+  - name: stats
+    description: Dashboard statistics
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +36,344 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /users:
+    get:
+      operationId: listUsers
+      tags: [users]
+      summary: List all users
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+    post:
+      operationId: createUser
+      tags: [users]
+      summary: Create or get user (upsert by name)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserBody"
+      responses:
+        "201":
+          description: User created or returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/{id}:
+    get:
+      operationId: getUser
+      tags: [users]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /channels:
+    get:
+      operationId: listChannels
+      tags: [channels]
+      summary: List all channels
+      responses:
+        "200":
+          description: List of channels
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Channel"
+    post:
+      operationId: createChannel
+      tags: [channels]
+      summary: Create a new channel
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateChannelBody"
+      responses:
+        "201":
+          description: Channel created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Channel"
+
+  /channels/{id}:
+    get:
+      operationId: getChannel
+      tags: [channels]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Channel details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Channel"
+
+  /channels/{channelId}/posts:
+    get:
+      operationId: listChannelPosts
+      tags: [posts]
+      summary: List posts in a channel
+      parameters:
+        - name: channelId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [announcement, discussion, question]
+      responses:
+        "200":
+          description: List of posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Post"
+    post:
+      operationId: createPost
+      tags: [posts]
+      summary: Create a post in a channel
+      parameters:
+        - name: channelId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePostBody"
+      responses:
+        "201":
+          description: Post created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+
+  /posts/{id}:
+    get:
+      operationId: getPost
+      tags: [posts]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Post with replies
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PostWithReplies"
+    delete:
+      operationId: deletePost
+      tags: [posts]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Post deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResult"
+
+  /posts/{postId}/replies:
+    post:
+      operationId: createReply
+      tags: [posts]
+      summary: Reply to a post
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateReplyBody"
+      responses:
+        "201":
+          description: Reply created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+
+  /posts/{postId}/resolve:
+    post:
+      operationId: resolvePost
+      tags: [posts]
+      summary: Mark a question post as resolved
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Post marked as resolved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+
+  /messages:
+    get:
+      operationId: listMessages
+      tags: [messages]
+      summary: Get direct messages for a user
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: withUserId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of direct messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DirectMessage"
+    post:
+      operationId: sendMessage
+      tags: [messages]
+      summary: Send a direct message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendMessageBody"
+      responses:
+        "201":
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DirectMessage"
+
+  /messages/conversations:
+    get:
+      operationId: listConversations
+      tags: [messages]
+      summary: List all conversations for a user
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of conversations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Conversation"
+
+  /stats/dashboard:
+    get:
+      operationId: getDashboardStats
+      tags: [stats]
+      summary: Get dashboard summary stats
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /stats/recent-activity:
+    get:
+      operationId: getRecentActivity
+      tags: [stats]
+      summary: Get recent activity feed
+      parameters:
+        - name: userId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Recent activity
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityItem"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +384,332 @@ components:
       required:
         - status
 
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        role:
+          type: string
+          enum: [student, teacher]
+        department:
+          type: string
+        avatarUrl:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - role
+        - department
+        - createdAt
+
+    CreateUserBody:
+      type: object
+      properties:
+        name:
+          type: string
+        role:
+          type: string
+          enum: [student, teacher]
+        department:
+          type: string
+        avatarUrl:
+          type: string
+          nullable: true
+      required:
+        - name
+        - role
+        - department
+
+    Channel:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        department:
+          type: string
+        createdById:
+          type: integer
+        postCount:
+          type: integer
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - description
+        - department
+        - createdById
+        - postCount
+        - createdAt
+
+    CreateChannelBody:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        department:
+          type: string
+        createdById:
+          type: integer
+      required:
+        - name
+        - description
+        - department
+        - createdById
+
+    Post:
+      type: object
+      properties:
+        id:
+          type: integer
+        channelId:
+          type: integer
+        authorId:
+          type: integer
+        authorName:
+          type: string
+        authorRole:
+          type: string
+        parentId:
+          type: integer
+          nullable: true
+        type:
+          type: string
+          enum: [announcement, discussion, question]
+        title:
+          type: string
+          nullable: true
+        content:
+          type: string
+        resolved:
+          type: boolean
+        replyCount:
+          type: integer
+        createdAt:
+          type: string
+      required:
+        - id
+        - channelId
+        - authorId
+        - authorName
+        - authorRole
+        - type
+        - content
+        - resolved
+        - replyCount
+        - createdAt
+
+    PostWithReplies:
+      type: object
+      properties:
+        id:
+          type: integer
+        channelId:
+          type: integer
+        authorId:
+          type: integer
+        authorName:
+          type: string
+        authorRole:
+          type: string
+        parentId:
+          type: integer
+          nullable: true
+        type:
+          type: string
+          enum: [announcement, discussion, question]
+        title:
+          type: string
+          nullable: true
+        content:
+          type: string
+        resolved:
+          type: boolean
+        replyCount:
+          type: integer
+        createdAt:
+          type: string
+        replies:
+          type: array
+          items:
+            $ref: "#/components/schemas/Post"
+      required:
+        - id
+        - channelId
+        - authorId
+        - authorName
+        - authorRole
+        - type
+        - content
+        - resolved
+        - replyCount
+        - createdAt
+        - replies
+
+    CreatePostBody:
+      type: object
+      properties:
+        authorId:
+          type: integer
+        type:
+          type: string
+          enum: [announcement, discussion, question]
+        title:
+          type: string
+          nullable: true
+        content:
+          type: string
+      required:
+        - authorId
+        - type
+        - content
+
+    CreateReplyBody:
+      type: object
+      properties:
+        authorId:
+          type: integer
+        content:
+          type: string
+      required:
+        - authorId
+        - content
+
+    DirectMessage:
+      type: object
+      properties:
+        id:
+          type: integer
+        fromId:
+          type: integer
+        toId:
+          type: integer
+        fromName:
+          type: string
+        toName:
+          type: string
+        content:
+          type: string
+        read:
+          type: boolean
+        createdAt:
+          type: string
+      required:
+        - id
+        - fromId
+        - toId
+        - fromName
+        - toName
+        - content
+        - read
+        - createdAt
+
+    SendMessageBody:
+      type: object
+      properties:
+        fromId:
+          type: integer
+        toId:
+          type: integer
+        content:
+          type: string
+      required:
+        - fromId
+        - toId
+        - content
+
+    Conversation:
+      type: object
+      properties:
+        userId:
+          type: integer
+        userName:
+          type: string
+        userRole:
+          type: string
+        lastMessage:
+          type: string
+        lastMessageAt:
+          type: string
+        unreadCount:
+          type: integer
+      required:
+        - userId
+        - userName
+        - userRole
+        - lastMessage
+        - lastMessageAt
+        - unreadCount
+
+    DashboardStats:
+      type: object
+      properties:
+        totalChannels:
+          type: integer
+        totalPosts:
+          type: integer
+        unresolvedQuestions:
+          type: integer
+        unreadMessages:
+          type: integer
+        activeUsers:
+          type: integer
+        recentPostsCount:
+          type: integer
+      required:
+        - totalChannels
+        - totalPosts
+        - unresolvedQuestions
+        - unreadMessages
+        - activeUsers
+        - recentPostsCount
+
+    ActivityItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [post, reply, message, announcement]
+        actorName:
+          type: string
+        actorRole:
+          type: string
+        description:
+          type: string
+        channelName:
+          type: string
+          nullable: true
+        postId:
+          type: integer
+          nullable: true
+        createdAt:
+          type: string
+      required:
+        - id
+        - type
+        - actorName
+        - actorRole
+        - description
+        - createdAt
+
+    DeleteResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+      required:
+        - success
