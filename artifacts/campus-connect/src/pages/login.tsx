@@ -54,9 +54,7 @@ export default function Login() {
       </Button>
       <div className="w-full max-w-sm space-y-6 animate-in fade-in slide-in-from-bottom-6 duration-500">
         <div className="text-center space-y-2">
-          <div className="mx-auto w-12 h-12 bg-primary text-primary-foreground rounded-xl flex items-center justify-center mb-4 shadow-lg shadow-primary/20">
-            <span className="font-serif text-2xl font-bold">S</span>
-          </div>
+          <img src="/sdu-logo.png" alt="SDU Logo" className="mx-auto w-20 h-20 object-contain mb-2" />
           <h1 className="text-3xl font-serif tracking-tight">SDU Connect</h1>
           <p className="text-muted-foreground text-sm">Southern Delta University — Student & Staff Portal</p>
         </div>

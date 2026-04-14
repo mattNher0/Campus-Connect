@@ -59,9 +59,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       {/* Mobile Nav */}
       <div className="md:hidden flex items-center justify-between p-4 border-b bg-card">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-primary text-primary-foreground rounded-lg flex items-center justify-center font-serif italic text-lg shadow-sm">
-            S
-          </div>
+          <img src="/sdu-logo.png" alt="SDU Logo" className="w-9 h-9 object-contain" />
           <div className="flex flex-col leading-tight">
             <span className="font-serif font-medium text-base">SDU Connect</span>
             <span className="text-[10px] text-muted-foreground">Southern Delta University</span>
@@ -76,9 +74,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           <SheetContent side="left" className="w-[280px] p-0 flex flex-col">
             <div className="p-6">
               <div className="flex items-center gap-3 mb-8">
-                <div className="w-8 h-8 bg-primary text-primary-foreground rounded-lg flex items-center justify-center font-serif italic text-lg shadow-sm">
-                  S
-                </div>
+                <img src="/sdu-logo.png" alt="SDU Logo" className="w-10 h-10 object-contain" />
                 <div className="flex flex-col leading-tight">
                   <span className="font-serif font-medium text-lg">SDU Connect</span>
                   <span className="text-[10px] text-muted-foreground">Southern Delta University</span>
@@ -119,9 +115,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="hidden md:flex w-64 flex-col border-r bg-card/50">
         <div className="p-6">
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-8 h-8 bg-primary text-primary-foreground rounded-lg flex items-center justify-center font-serif italic text-lg shadow-sm">
-              S
-            </div>
+            <img src="/sdu-logo.png" alt="SDU Logo" className="w-10 h-10 object-contain" />
             <div className="flex flex-col leading-tight">
               <span className="font-serif font-medium text-lg tracking-tight">SDU Connect</span>
               <span className="text-[10px] text-muted-foreground">Southern Delta University</span>
