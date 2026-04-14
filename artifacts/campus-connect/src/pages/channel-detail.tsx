@@ -243,46 +243,44 @@ export default function ChannelDetail() {
               ) : (
                 posts?.map((post) => (
                   <Link key={post.id} href={`/posts/${post.id}`}>
-                    <Card className="cursor-pointer hover:border-primary/50 transition-colors group">
+                    <Card className="cursor-pointer hover:border-primary/50 transition-colors group overflow-hidden">
                       <div className="p-5">
-                        <div className="flex gap-4">
-                          <Avatar className="h-10 w-10 mt-1 shadow-sm">
+                        <div className="flex gap-3 min-w-0">
+                          <Avatar className="h-9 w-9 shrink-0 shadow-sm">
                             <AvatarFallback>{post.authorName.charAt(0)}</AvatarFallback>
                           </Avatar>
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between gap-2 mb-1">
-                              <div className="flex items-center gap-2 truncate">
-                                <span className="font-medium text-sm">{post.authorName}</span>
-                                <Badge variant="outline" className="text-[10px] px-1.5 py-0 uppercase">{post.authorRole}</Badge>
-                                <span className="text-xs text-muted-foreground">&bull; {formatDistanceToNow(new Date(post.createdAt))} ago</span>
-                              </div>
+                            {/* Author row */}
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-2">
+                              <span className="font-medium text-sm shrink-0">{post.authorName}</span>
+                              <Badge variant="outline" className="text-[10px] px-1.5 py-0 uppercase shrink-0">{post.authorRole}</Badge>
+                              <span className="text-xs text-muted-foreground shrink-0">&bull; {formatDistanceToNow(new Date(post.createdAt))} ago</span>
                               {post.type === 'question' && post.resolved && (
-                                <Badge variant="secondary" className="bg-green-500/10 text-green-700 hover:bg-green-500/20 border-green-500/20 gap-1 shrink-0">
+                                <Badge variant="secondary" className="bg-green-500/10 text-green-700 hover:bg-green-500/20 border-green-500/20 gap-1 shrink-0 ml-auto">
                                   <CheckCircle2 className="h-3 w-3" /> Resolved
                                 </Badge>
                               )}
                             </div>
-                            
-                            {post.title && (
-                              <h3 className="text-lg font-semibold flex items-center gap-2 mt-2 mb-1 group-hover:text-primary transition-colors">
-                                {getPostIcon(post.type)}
-                                {post.title}
+
+                            {/* Title */}
+                            {post.title ? (
+                              <h3 className="text-base font-semibold flex items-start gap-2 mb-1.5 group-hover:text-primary transition-colors break-words">
+                                <span className="shrink-0 mt-0.5">{getPostIcon(post.type)}</span>
+                                <span>{post.title}</span>
                               </h3>
-                            )}
-                            
-                            {!post.title && (
-                              <div className="mb-1 mt-1 opacity-70">
-                                {getPostIcon(post.type)}
-                              </div>
+                            ) : (
+                              <div className="mb-1 mt-0.5 opacity-70">{getPostIcon(post.type)}</div>
                             )}
 
-                            <p className="text-foreground/90 line-clamp-3 text-sm leading-relaxed whitespace-pre-wrap">
+                            {/* Content preview */}
+                            <p className="text-foreground/80 line-clamp-2 text-sm leading-relaxed break-words">
                               {post.content}
                             </p>
-                            
-                            <div className="flex items-center gap-4 mt-4 pt-4 border-t border-border/50 text-xs text-muted-foreground font-medium">
+
+                            {/* Footer */}
+                            <div className="flex items-center gap-4 mt-3 pt-3 border-t border-border/50 text-xs text-muted-foreground font-medium">
                               <span className="flex items-center gap-1.5 group-hover:text-foreground transition-colors">
-                                <MessageSquare className="h-4 w-4" /> 
+                                <MessageSquare className="h-3.5 w-3.5" />
                                 {post.replyCount} {post.replyCount === 1 ? 'reply' : 'replies'}
                               </span>
                               <span className="capitalize">{post.type}</span>

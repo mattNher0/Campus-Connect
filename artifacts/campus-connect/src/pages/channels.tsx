@@ -183,18 +183,18 @@ export default function Channels() {
               <Link key={channel.id} href={`/channels/${channel.id}`}>
                 <Card className="h-full hover:border-primary/50 hover:shadow-md transition-all cursor-pointer group hover-elevate">
                   <CardHeader className="pb-3">
-                    <div className="flex justify-between items-start">
-                      <CardTitle className="text-lg flex items-center gap-1.5 group-hover:text-primary transition-colors">
-                        <Hash className="h-4 w-4 text-muted-foreground shrink-0" />
-                        <span className="truncate">{channel.name}</span>
-                      </CardTitle>
-                      <Badge variant="secondary" className="font-normal text-xs whitespace-nowrap shrink-0">
+                    <div className="flex flex-col gap-2">
+                      <Badge variant="secondary" className="font-normal text-xs w-fit">
                         {channel.department}
                       </Badge>
+                      <CardTitle className="text-base leading-snug flex items-start gap-1.5 group-hover:text-primary transition-colors">
+                        <Hash className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+                        <span className="break-words">{channel.name}</span>
+                      </CardTitle>
                     </div>
                   </CardHeader>
                   <CardContent className="pb-3">
-                    <p className="text-sm text-muted-foreground line-clamp-2 min-h-[2.5rem]">
+                    <p className="text-sm text-muted-foreground line-clamp-3">
                       {channel.description}
                     </p>
                   </CardContent>
